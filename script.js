@@ -83,12 +83,13 @@
     currentScene = targetKey;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-
+  
   function stopIntroAudio() {
-    if (!introAudio || introAudio.paused) return;
-    const fade = setInterval(() => {
-      if (introAudio.volume > 0.08) {
-        introAudio.volume = Math.max(0, introAudio.volume - 0.08);
+    if (!introAudio) return;
+    introAudio.pause();
+    introAudio.currentTime = 0;
+  }
+
       } else {
         clearInterval(fade);
         introAudio.pause();
@@ -310,6 +311,8 @@
 
   function enterSongAndLetterScene() {
     showScene(8);
+    stopIntroAudio();
+
     if (!audioInitialized) {
       audioInitialized = true;
       audioEl.volume = Number(audioVolume.value);
