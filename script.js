@@ -83,20 +83,11 @@
     currentScene = targetKey;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-  
+
   function stopIntroAudio() {
     if (!introAudio) return;
     introAudio.pause();
     introAudio.currentTime = 0;
-  }
-
-      } else {
-        clearInterval(fade);
-        introAudio.pause();
-        introAudio.currentTime = 0;
-        introAudio.volume = 0.5;
-      }
-    }, 80);
   }
 
   function startLoadingSequence() {
@@ -223,16 +214,14 @@
       tapFeedback.textContent = 'Unwrapped with love!';
       celebrationBanner.hidden = false;
 
-      // Starts happy-birthday.mp3 on the 3rd tap
       if (introAudio) {
-        introAudio.volume = 0.5;
+        introAudio.currentTime = 0;
         introAudio.play().catch(() => {});
       }
 
       launchConfetti();
       release28Balloons();
 
-      // After 28 balloons, go to Pictures first
       setTimeout(() => {
         balloonsStage.innerHTML = '';
         enterPhotoGalleryScene();
@@ -251,7 +240,7 @@
 
   function enterVideoScene() {
     showScene(5);
-    stopIntroAudio(); // Fades out happy-birthday.mp3 before the video plays
+    stopIntroAudio();
     videoOverlay.hidden = true;
     videoMissingFallback.hidden = true;
 
@@ -280,7 +269,6 @@
     videoEl.play().catch(() => { videoOverlay.hidden = false; });
   });
 
-  // After video finishes (or if skipped), go to Song + Letter
   videoEl.addEventListener('ended', () => enterSongAndLetterScene());
   btnSkipMissingVideo.addEventListener('click', () => enterSongAndLetterScene());
 
@@ -300,7 +288,6 @@
       setTimeout(() => card.classList.add('is-visible'), 350 + idx * 550);
     });
 
-    // 2s fade-in + 5s visible = 7000ms (change to 10000 for 8s or 17000 for 15s)
     setTimeout(() => enterVideoScene(), 7000);
   }
 
@@ -312,7 +299,6 @@
   function enterSongAndLetterScene() {
     showScene(8);
     stopIntroAudio();
-
     if (!audioInitialized) {
       audioInitialized = true;
       audioEl.volume = Number(audioVolume.value);
@@ -320,41 +306,4 @@
       if (audioPromise !== undefined) {
         audioPromise
           .then(() => {
-            btnPlaySongPrompt.hidden = true;
-            musicActiveControls.hidden = false;
-            updateAudioUI(true);
-          })
-          .catch(() => {
-            btnPlaySongPrompt.hidden = false;
-            musicActiveControls.hidden = true;
-            updateAudioUI(false);
-          });
-      }
-    }
-  }
-
-  btnPlaySongPrompt.addEventListener('click', () => {
-    audioEl.play()
-      .then(() => {
-        btnPlaySongPrompt.hidden = true;
-        musicActiveControls.hidden = false;
-        updateAudioUI(true);
-      })
-      .catch(() => updateAudioUI(false));
-  });
-
-  btnToggleAudio.addEventListener('click', () => {
-    if (audioEl.paused) {
-      audioEl.play().then(() => updateAudioUI(true)).catch(() => {});
-    } else {
-      audioEl.pause();
-      updateAudioUI(false);
-    }
-  });
-
-  audioVolume.addEventListener('input', (e) => {
-    audioEl.volume = Number(e.target.value);
-  });
-
-  initAmbientParticles();
-})();
+            
