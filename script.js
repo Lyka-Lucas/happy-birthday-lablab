@@ -306,4 +306,42 @@
       if (audioPromise !== undefined) {
         audioPromise
           .then(() => {
-            
+            btnPlaySongPrompt.hidden = true;
+            musicActiveControls.hidden = false;
+            updateAudioUI(true);
+          })
+          .catch(() => {
+            btnPlaySongPrompt.hidden = false;
+            musicActiveControls.hidden = true;
+            updateAudioUI(false);
+          });
+      }
+    }
+  }
+
+  btnPlaySongPrompt.addEventListener('click', () => {
+    stopIntroAudio();
+    audioEl.play()
+      .then(() => {
+        btnPlaySongPrompt.hidden = true;
+        musicActiveControls.hidden = false;
+        updateAudioUI(true);
+      })
+      .catch(() => updateAudioUI(false));
+  });
+
+  btnToggleAudio.addEventListener('click', () => {
+    if (audioEl.paused) {
+      audioEl.play().then(() => updateAudioUI(true)).catch(() => {});
+    } else {
+      audioEl.pause();
+      updateAudioUI(false);
+    }
+  });
+
+  audioVolume.addEventListener('input', (e) => {
+    audioEl.volume = Number(e.target.value);
+  });
+
+  initAmbientParticles();
+})();
