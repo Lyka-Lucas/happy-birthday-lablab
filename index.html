@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy Birthday, Lablab! 🎂</title>
+  <meta name="description" content="A special 28th birthday surprise made with love for Lablab." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Floating Hearts & Sparkles Layer -->
+  <div id="ambient-layer" class="ambient-layer" aria-hidden="true"></div>
+
+  <!-- Confetti Canvas (GPU-friendly lightweight burst) -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Balloons Container (Scene 4: 28 Balloons) -->
+  <div id="balloons-stage" class="balloons-stage" aria-hidden="true"></div>
+
+  <main id="app" class="app-shell">
+
+    <!-- =========================================================
+         SCENE 1: LANDING PAGE
+         ========================================================= -->
+    <section id="scene-1" class="scene scene--active" aria-label="Birthday Welcome">
+      <div class="card card--hero">
+        <div class="bunting" aria-hidden="true">
+          <span class="bunting-flag"></span>
+          <span class="bunting-flag"></span>
+          <span class="bunting-flag"></span>
+          <span class="bunting-flag"></span>
+          <span class="bunting-flag"></span>
+          <span class="bunting-flag"></span>
+          <span class="bunting-flag"></span>
+        </div>
+
+        <div class="badge-pill">✨ 28th Birthday Edition ✨</div>
+
+        <h1 class="hero-title">Happy Birthday, Lablab!</h1>
+        <p class="hero-subtitle">Someone has prepared a little surprise for you.</p>
+
+        <div class="hero-illustration" aria-hidden="true">
+          <div class="sparkle-ring"></div>
+          <span class="hero-emoji">💝</span>
+        </div>
+
+        <button id="btn-launch" class="btn btn--primary btn--pulse" type="button">
+          LAUNCH YOUR SURPRISE
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 2: SURPRISE GIFT DELIVERY (LOADING)
+         ========================================================= -->
+    <section id="scene-2" class="scene" aria-label="Preparing Surprise Delivery" hidden>
+      <div class="card card--loading">
+        <div class="delivery-emblem" aria-hidden="true">
+          <span class="delivery-emblem__icon">🎁</span>
+        </div>
+        <h2 class="scene-title">Surprise Gift Service</h2>
+        <p class="scene-subtitle">Preparing your special delivery...</p>
+
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="loading-progressbar">
+          <div id="loading-bar" class="progress-fill"></div>
+        </div>
+        <p id="loading-status" class="loading-status">Wrapping with love...</p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 3 & 4: GIFT DELIVERY & INTERACTIVE GIFT OPENING
+         ========================================================= -->
+    <section id="scene-3" class="scene" aria-label="Gift Delivery and Opening" hidden>
+      <div class="card card--gift">
+        <div id="delivery-header" class="delivery-header">
+          <span class="badge-pill badge-pill--soft">Special Delivery</span>
+          <h2 id="gift-headline" class="scene-title">Lablab sent you a gift!</h2>
+          <p id="gift-instruction" class="scene-subtitle">Your surprise is waiting. Tap the gift to open it!</p>
+        </div>
+
+        <!-- Cute Animated Delivery Car with Colorful Balloons -->
+        <div id="car-stage" class="car-stage" aria-hidden="true">
+          <div class="road-line"></div>
+          <div class="delivery-car">
+            <svg class="car-svg" viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M120 82 Q110 55 95 42" stroke="#D1A3B3" stroke-width="1.6" />
+              <path d="M125 82 Q125 48 128 32" stroke="#D1A3B3" stroke-width="1.6" />
+              <path d="M130 82 Q145 55 160 40" stroke="#D1A3B3" stroke-width="1.6" />
+              <path d="M122 82 Q100 62 78 58" stroke="#D1A3B3" stroke-width="1.6" />
+              <path d="M128 82 Q155 64 176 58" stroke="#D1A3B3" stroke-width="1.6" />
+
+              <ellipse cx="92" cy="36" rx="14" ry="17" fill="#FF8FA3" />
+              <ellipse cx="88" cy="30" rx="4" ry="6" fill="#FFB3C1" opacity="0.7" />
+              <ellipse cx="128" cy="24" rx="15" ry="18" fill="#FFD166" />
+              <ellipse cx="123" cy="18" rx="4" ry="6" fill="#FFF3B0" opacity="0.7" />
+              <ellipse cx="162" cy="34" rx="14" ry="17" fill="#8ECAE6" />
+              <ellipse cx="157" cy="28" rx="4" ry="6" fill="#BDE0FE" opacity="0.7" />
+              <ellipse cx="74" cy="54" rx="12" ry="15" fill="#CDB4DB" />
+              <ellipse cx="178" cy="52" rx="12" ry="15" fill="#95D5B2" />
+
+              <g class="car-chassis">
+                <circle class="puff puff-1" cx="46" cy="142" r="5" fill="#FAD2E1" />
+                <circle class="puff puff-2" cx="32" cy="136" r="4" fill="#FDE2E4" />
+                <path d="M98 110 C104 84 124 76 168 76 C198 76 216 88 224 110 Z" fill="#FFF0F3" stroke="#E87A90" stroke-width="3" />
+                <path d="M110 107 C114 91 128 84 152 84 L152 107 Z" fill="#BDE0FE" opacity="0.85" />
+                <path d="M160 84 L170 84 C192 84 205 92 212 107 L160 107 Z" fill="#BDE0FE" opacity="0.85" />
+                <rect x="64" y="106" width="196" height="40" rx="18" fill="#FF8FA3" />
+                <rect x="74" y="114" width="176" height="10" rx="5" fill="#FFB3C1" opacity="0.55" />
+                <path d="M160 123 C157 119 151 120 151 125 C151 130 160 135 160 135 C160 135 169 130 169 125 C169 120 163 119 160 123 Z" fill="#FFFFFF" />
+                <circle cx="252" cy="122" r="6" fill="#FFE599" />
+              </g>
+
+              <g class="car-wheel">
+                <circle cx="108" cy="148" r="18" fill="#3D2430" />
+                <circle cx="108" cy="148" r="8" fill="#FFF8F5" />
+                <circle cx="108" cy="148" r="3" fill="#E87A90" />
+              </g>
+              <g class="car-wheel">
+                <circle cx="216" cy="148" r="18" fill="#3D2430" />
+                <circle cx="216" cy="148" r="8" fill="#FFF8F5" />
+                <circle cx="216" cy="148" r="3" fill="#E87A90" />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Interactive Gift Box (3-Tap Sequence) -->
+        <div class="gift-stage">
+          <button
+            id="gift-box-btn"
+            class="gift-box"
+            type="button"
+            aria-label="Interactive birthday gift box. Tap 3 times to open."
+          >
+            <div class="gift-lid">
+              <div class="gift-bow">
+                <span class="bow-loop bow-loop--left"></span>
+                <span class="bow-loop bow-loop--right"></span>
+                <span class="bow-knot"></span>
+              </div>
+              <div class="gift-lid-band"></div>
+            </div>
+
+            <div class="gift-base">
+              <div class="gift-ribbon-v"></div>
+              <div class="gift-ribbon-h"></div>
+              <div class="gift-glow"></div>
+            </div>
+          </button>
+
+          <div id="tap-indicator" class="tap-indicator" aria-live="polite">
+            <span class="tap-dot" data-step="1"></span>
+            <span class="tap-dot" data-step="2"></span>
+            <span class="tap-dot" data-step="3"></span>
+          </div>
+          <p id="tap-feedback" class="tap-feedback">Tap 1 of 3 to unwrap</p>
+        </div>
+
+        <!-- Scene 4 Celebration Overlay -->
+        <div id="celebration-banner" class="celebration-banner" hidden>
+          <div class="number-28">28</div>
+          <h3 class="celebration-title">28 balloons for your 28th birthday!</h3>
+          <p class="celebration-sub">Get ready for your personal video greeting...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 5: PERSONAL VIDEO GREETING
+         ========================================================= -->
+    <section id="scene-5" class="scene" aria-label="Personal Video Greeting" hidden>
+      <div class="card card--media">
+        <span class="badge-pill badge-pill--soft">For You, My Love</span>
+        <h2 class="scene-title">A Birthday Greeting For You</h2>
+
+        <div class="video-frame">
+          <!-- MODIFY VIDEO PATH HERE IF NEEDED -->
+          <video
+            id="birthday-video"
+            class="video-player"
+            playsinline
+            webkit-playsinline
+            preload="metadata"
+            controls
+          >
+            <source src="assets/video/birthday-greeting.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video.
+          </video>
+
+          <div id="video-play-overlay" class="video-overlay" hidden>
+            <button id="btn-play-video" class="btn btn--primary" type="button">
+              ▶ Tap to Play Video with Sound
+            </button>
+            <p class="overlay-hint">Tap to start your personal birthday message</p>
+          </div>
+
+          <div id="video-missing-fallback" class="media-fallback" hidden>
+            <div class="media-fallback__icon">🎬</div>
+            <p class="media-fallback__title">Your Video Greeting Goes Here</p>
+            <p class="media-fallback__desc">
+              Place your video at <code>assets/video/birthday-greeting.mp4</code> to play it here automatically.
+            </p>
+            <button id="btn-skip-missing-video" class="btn btn--secondary" type="button">
+              Continue to Our Pictures →
+            </button>
+          </div>
+        </div>
+
+        <div class="video-controls-bar">
+          <button id="btn-replay-video" class="btn btn--ghost" type="button">
+            ↺ Replay Video
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 6: OUR PICTURES TOGETHER
+         ========================================================= -->
+    <section id="scene-6" class="scene" aria-label="Our Pictures Together" hidden>
+      <div class="card card--gallery">
+        <span class="badge-pill badge-pill--soft">You &hearts;</span>
+        <h2 class="scene-title">My Favorite Pictures of You </h2>
+        <p class="scene-subtitle">A little collection of my favorite photos of you.</p>
+
+        <!-- MODIFY PHOTO PATHS HERE IF NEEDED -->
+        <div class="photo-grid">
+          <figure class="photo-card" data-photo-index="0">
+            <div class="photo-frame">
+              <img src="assets/images/photo1.jpg" alt="Favorite memory 1 with Lablab" loading="eager" />
+              <div class="photo-placeholder" hidden>
+                <span>📷</span>
+                <small>photo1.jpg</small>
+              </div>
+            </div>
+          </figure>
+
+          <figure class="photo-card" data-photo-index="1">
+            <div class="photo-frame">
+              <img src="assets/images/photo2.jpg" alt="Favorite memory 2 with Lablab" loading="eager" />
+              <div class="photo-placeholder" hidden>
+                <span>📷</span>
+                <small>photo2.jpg</small>
+              </div>
+            </div>
+          </figure>
+
+          <figure class="photo-card" data-photo-index="2">
+            <div class="photo-frame">
+              <img src="assets/images/photo3.jpg" alt="Favorite memory 3 with Lablab" loading="eager" />
+              <div class="photo-placeholder" hidden>
+                <span>📷</span>
+                <small>photo3.jpg</small>
+              </div>
+            </div>
+          </figure>
+
+          <figure class="photo-card" data-photo-index="3">
+            <div class="photo-frame">
+              <img src="assets/images/photo4.jpg" alt="Favorite memory 4 with Lablab" loading="eager" />
+              <div class="photo-placeholder" hidden>
+                <span>📷</span>
+                <small>photo4.jpg</small>
+              </div>
+            </div>
+          </figure>
+        </div>
+
+        <p id="gallery-transition-note" class="gallery-note">
+          Opening your birthday letter next...
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 7 & 8: BIRTHDAY SONG + LONG BIRTHDAY MESSAGE
+         ========================================================= -->
+    <section id="scene-8" class="scene scene--letter" aria-label="Birthday Song and Personal Letter" hidden>
+      <div id="music-player-bar" class="music-bar" role="region" aria-label="Birthday Song Player">
+        <div class="music-bar__info">
+          <span class="music-disc" id="music-disc" aria-hidden="true">🎵</span>
+          <div class="music-meta">
+            <span class="music-label">Now Playing</span>
+            <strong class="music-title">Libo-libong Buwan</strong>
+          </div>
+        </div>
+
+        <div class="music-bar__controls">
+          <button id="btn-play-song-prompt" class="btn btn--primary btn--sm" type="button" hidden>
+            PLAY OUR SONG
+          </button>
+
+          <div id="music-active-controls" class="music-active-controls">
+            <button id="btn-toggle-audio" class="icon-btn" type="button" aria-label="Play or pause song">
+              ❚❚
+            </button>
+            <label class="volume-control" aria-label="Volume">
+              <span class="volume-icon" aria-hidden="true">🔊</span>
+              <input id="audio-volume" type="range" min="0" max="1" step="0.05" value="0.85" />
+            </label>
+          </div>
+        </div>
+
+        <!-- MODIFY AUDIO PATH HERE IF NEEDED -->
+        <audio id="birthday-audio" preload="auto" loop>
+          <source src="assets/audio/libo-libong-buwan.mp3" type="audio/mpeg" />
+        </audio>
+      </div>
+
+      <article class="card card--letter">
+        <header class="letter-header">
+          <div class="wax-seal" aria-hidden="true">💌</div>
+          <h2 class="letter-heading">One Last Thing, My Love...</h2>
+          <p class="letter-subheading">To My Dearest Lablab</p>
+        </header>
+
+        <div class="letter-divider" aria-hidden="true"><span>✦</span></div>
+
+        <!-- PASTE YOUR PERSONAL BIRTHDAY LETTER BELOW -->
+        <div class="letter-body">
+
+          <p>Happiest birthday, My Lablab.</p>
+
+<p>Today, I don't just want to celebrate the day you were born. I want to celebrate the life you live, the person you are, the heart you carry, and all the beautiful things you bring into this world simply by being you.</p>
+
+          <p>Thank you for being here. Thank you for choosing to keep going, for working hard, for making sacrifices, and for giving so much of yourself to the people you love. I hope you know that none of your efforts go unnoticed, especially by me. Whether you're here beside me or miles away, somewhere across the ocean, I see you. I appreciate you. And I am endlessly proud of you.</p>
+
+          <p>Thank you for your big heart. For the way you love me, care for me, and make me feel loved even when distance keeps us apart. You have this beautiful way of making me feel that I am never alone, even on days when I feel like the whole world is a little too heavy.</p>
+
+          <p>There are moments when I honestly don't know what to do with my life. Moments when I feel discouraged, lost, and like I am not doing enough. Sometimes, I even feel like I am disappointing myself and the people around me. But somehow, you always find the words to lift me up. You remind me that I can try again, that I am capable of more, and that one difficult chapter does not define my entire story.</p>
+
+          <p>You probably don't realize how much your words mean to me. How many times they have given me the courage to get back up and continue. You may think you're just comforting me, but you're doing so much more than that. You're reminding me that I still has reasons to believe in myself. And I hope I can be that person for you, too. I hope that whenever life gets difficult, you find comfort in knowing that someone is always cheering for you, praying for you, believing in you, and waiting for you to come home.</p>
+
+          <p>Lablab, I know this might not be the most expensive or bonggang gift I've ever given you. But I promise you, it comes with something money cannot buy, my time, my effort, and a whole lot of love. Ginamit ko na mga my IT skills ko dito Lab para lang maka build ng website just for you. And alam mo naman, I hate coding. GRRRRR! Pero ngayong ko lang na enjoy gawin 'to and mas hate ko yung thought na letting your birthday pass without making you feel extra special. WEEEEW! SWEET :P</p>
+
+          <p>So here I am, writing lines of code, fixing errors, figuring out buttons, and probably questioning my entire life dahil ayaw gumana huhu!!! Pero ALL FOR YOU!! LAKAS MO SAKIN AH! I would willingly fight a thousand programming errors just to put a smile on your face. That's how much I love you. YIEEEEEE!</p>
+
+          <p>I wanted to create something that you could open even when you're far away. Something you could revisit whenever you miss me, whenever you need a reminder of how loved you are, or whenever you simply want to smile. Because if there's one thing I want you to remember, it's this - <strong>You are special. You are appreciated. You are loved. And you deserve to feel all of that, not just on your birthday, but every single day.</strong></p>
+
+          <p>Lablab ko, I hope this new chapter brings you closer to all the dreams you've been working so hard for. May God protect you wherever the ocean takes you, keep you safe through every journey, give you strength on the difficult days, and bless you with the happiness your heart deserves. I wish you more birthdays, more beautiful memories, more reasons to laugh, more dreams fulfilled, and more years of growing together.</p>
+
+          <p>Thank you for being you. Thank you for loving me in ways that make even the hardest days feel a little easier. Thank you for being my courage when I feel like I have none of my own. And if I could ask for one thing, it would be that you never forget how wonderful it is that you exist. The world became a little more beautiful because you were born, and my world became a lot more meaningful because I got to love you.</p>
+
+          <p>And just like this song,</p>
+<p><strong>“At kung umabot man sa dulo,
+At tatanda na tayo Ikaw pa rin ang uuwian…”</strong></p>
+<p> And even if a thousand oceans separate us, I hope we grow old choosing each other. Until then, I'll patiently wait for every homecoming, every hug, and every moment I get to spend with you. No matter how far you go, my love, I hope you always know that you have a home in me. ♥ </p>
+
+          <p>Regardless of how many miles, I hope this little gift makes you feel my love reaching you. I love you, lablab. Always. ♡</p>
+        </div>
+
+        <footer class="letter-footer">
+          <p class="letter-closing">Happy Birthday, Lablab. I love you!</p>
+          <div class="letter-hearts" aria-hidden="true">♥ ♥ ♥</div>
+        </footer>
+      </article>
+    </section>
+
+  <audio id="intro-audio" preload="auto" loop>
+    <source src="assets/audio/happy-birthday.mp3" type="audio/mpeg" />
+  </audio>
+
+  </main>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
